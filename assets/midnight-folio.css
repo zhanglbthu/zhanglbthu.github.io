@@ -71,8 +71,15 @@ h1 em, h2 em { font-weight: 400; color: var(--violet); }
 .bio a, .records a { color: inherit; text-decoration-color: #7786a7; }
 .contact { margin-top: 17px; font-size: 13px; }
 .contact a::after, .links a::after { content: " ↗"; font: .8em var(--sans); }
-.portrait { display: block; padding: 4px; border: 1px solid #536381; background: #131c2c; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.portrait { display: grid; grid-template-columns: minmax(0, 1fr); padding: 4px; border: 1px solid #536381; background: #131c2c; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+.portrait img { grid-area: 1 / 1; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait img + img { animation: portrait-fade-in 380ms ease-in-out; }
+}
+@keyframes portrait-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .portrait-controls:not([hidden]) {
   display: grid; grid-template-columns: 1fr 40px 1fr; gap: 2px;
   width: min(136px, 100%); margin: 12px auto 0; padding: 3px;
